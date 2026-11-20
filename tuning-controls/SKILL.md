@@ -18,6 +18,7 @@ Use this skill whenever building or revising Lucas's temporary adjustment contro
 ## Collapse is mandatory
 
 - Provide a clearly labelled collapse/expand button in the header. Collapse hides the controls while keeping the draggable title bar and expand button visible.
+- Immediately collapse the expanded panel when the user clicks or taps outside it. Preserve the header position and allow the outside interaction to proceed normally.
 - Keep the panel's position when collapsing or expanding. Respect viewport bounds when the expanded body needs more space.
 - Use a real keyboard-operable button with `aria-expanded` and `aria-controls`. Give each field a visible label and retain native keyboard slider behavior.
 
@@ -42,3 +43,8 @@ Lucas explicitly wants a **wider range than the implementer initially thinks nec
 ## Check before handing over
 
 Verify the meaningful behaviors: default bottom-right position; dragging from the grab surface on desktop and touch; controls do not drag the panel; collapsed panel can be moved and reopened; resize/orientation does not strand it off screen; wide ranges and numeric input work; exported settings and Reset are accurate. Describe source-only checks honestly if a rendered interaction check is unavailable.
+
+## Contextual presets and default markers (Lucas, 2026-10-30)
+
+- Always include named presets appropriate to the current context (for example slow/editorial, balanced and expressive for motion). Presets must apply real, coherent settings and update every field and exported value. Keep a separate Reset to the original defaults.
+- Every slider must show a visible dot on its track at the original/default value, independent of the current thumb. Label that marker accessibly and explain its meaning. Recalculate the marker position when numeric entry expands the range. Presets and restored values must never move the original-default dot.
